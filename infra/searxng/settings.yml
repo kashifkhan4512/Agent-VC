@@ -1,0 +1,6 @@
+use_default_settings: true
+server:
+  limiter: false                # private, single user, bound to localhost
+  # secret_key comes from the SEARXNG_SECRET environment variable
+search:
+  formats: [html, json]         # JSON is off by default; the agent needs it
