@@ -1,0 +1,38 @@
+# Your own server. From the project folder:  docker compose -f deploy/compose.yaml --env-file deploy/.env up -d --build
+# Add your model too:                        docker compose -f deploy/compose.yaml --env-file deploy/.env --profile model up -d
+name: vc-agent
+services:
+  app:
+    build: {context: .., dockerfile: deploy/Dockerfile}
+    restart: unless-stopped
+    environment:
+      VC_PASSWORD_HASH: ${VC_PASSWORD_HASH:?run "vc password" and put the line in deploy/.env}
+      VC_HOSTS: ${VC_DOMAIN:?set your domain in deploy/.env}
+      VC_PROXY: "*"            # only caddy can reach this container
+      VC_MODEL: ${VC_MODEL:-}
+      VC_MODEL_URL: http://model:11434
+    volumes: [data:/data]
+    mem_limit: 3g
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [inside]
+  web:                         # HTTPS, with a free certificate that renews itself
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    environment: {VC_DOMAIN: "${VC_DOMAIN}"}
+    volumes: ["./Caddyfile:/etc/caddy/Caddyfile:ro", "caddy:/data"]
+    networks: [inside, outside]
+    depends_on: [app]
+  model:                       # never reachable from the internet
+    image: ollama/ollama
+    profiles: [model]
+    restart: unless-stopped
+    environment: {OLLAMA_NO_CLOUD: "1", OLLAMA_NUM_PARALLEL: "1", OLLAMA_KEEP_ALIVE: "30m", OLLAMA_CONTEXT_LENGTH: "8192"}
+    volumes: [models:/root/.ollama]
+    mem_limit: 7g
+    networks: [inside, outside]  # outside only to download the model
+volumes: {data: {}, caddy: {}, models: {}}
+networks:
+  inside: {internal: true}
+  outside: {}
