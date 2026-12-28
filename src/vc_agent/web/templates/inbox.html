@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block title %}Inbox{% endblock %}{% block body %}
+<div class="head"><div><h1>Emails already read</h1><p>Every email the app has read, and what it did with it.</p></div>
+<div class="acts"><a class="btn go" href="/add">Add more emails</a></div></div>
+{% if items %}<div class="scroll"><table><thead><tr><th>Received</th><th>From</th><th>Subject</th><th>Sorted as</th><th>Why</th></tr></thead><tbody>{% for i in items %}<tr><td>{{ i.received }}</td><td>{{ i.sender }}</td>
+<td>{% if i.brand_name %}<a href="/company/{{ i.company_id }}/overview">{{ i.subject }}</a>{% else %}{{ i.subject }}{% endif %}</td><td>{{ m.tag(i.kind) }}</td><td>{{ i.reason }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<p>Nothing has been read yet.</p>{% endif %}<details><summary>For technical users: read a folder</summary><p>Any .eml file saved in <code>{{ folder }}</code> can be read in one go.</p><form method="post" action="/scan" data-busy="Reading..."><button>Scan inbox</button></form></details>{% endblock %}

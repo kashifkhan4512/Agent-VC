@@ -1,0 +1,3 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{ m.brand_name }} memo</title><link rel="stylesheet" href="/static/app.css"><script defer src="/static/app.js"></script></head><body class="show">
+<div class="stage">{% for s in slides %}<section class="slide{{ ' on' if loop.first }}" aria-label="Slide {{ loop.index }}">{{ s|safe }}</section>{% endfor %}</div>
+<div class="bar"><button id="prev">Back</button><button id="next">Next <span id="pos" style="margin-left:8px"></span></button><button id="full">Full screen</button><a class="btn" id="close" href="/company/{{ m.company_id }}/memo">Close</a></div></body></html>

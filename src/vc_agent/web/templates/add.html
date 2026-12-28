@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block title %}Add decks{% endblock %}{% block body %}
+<div class="head"><div><h1>Add decks</h1><p>Drop in one deck or many. They are read one after another.</p></div>{% if read %}<a class="btn" href="/inbox">Emails already read ({{ read }})</a>{% endif %}</div>
+{% if demo_mode() %}<p class="note AMBER">You are in the demo, which is cleared each time it restarts. To keep your work, press <b>Use my own decks</b> in the side bar first.</p>{% endif %}
+<form method="post" action="/add" enctype="multipart/form-data" id="dropform"><label class="drop" id="drop"><b>Drop your files here</b><span>or click to choose them</span>
+<input type="file" name="files" id="files" multiple required accept=".zip,.mbox,.eml,.pdf,.pptx,.docx,.xlsx,.csv,.txt,.md"><small>PDF, PowerPoint or Word decks. Gmail files too: .zip, .mbox or .eml</small></label>
+<noscript><button class="go">Add these files</button></noscript>
+<div class="wait" id="wait" hidden role="status"><b id="waittext">Copying your file...</b><progress id="bar" max="100" value="0"></progress><small>Keep this page open. A very large mailbox can take several minutes.</small></div></form>
+<div class="half" style="margin-top:30px"><section class="panel"><h2>Are your decks in Gmail?</h2><p>We show you each click. You choose which emails are read, and the rest are deleted from the app.</p><a class="btn go" href="/help/gmail">Show me how</a></section>
+{% if demo_mode() %}<section class="panel"><h2>Just looking?</h2><p>Try it with an invented mailbox: two pitch decks hidden among a ticket, an invoice and a family dinner.</p><form method="post" action="/add/sample" data-busy="Opening..."><button class="go">Try a sample mailbox</button></form></section>
+{% else %}<section class="panel"><h2>Are my decks private?</h2><p>Yes. Files are read on this computer, picture slides included, and are not sent anywhere. Fact-check research only uses public questions, without the company's name.</p></section>{% endif %}</div>{% endblock %}

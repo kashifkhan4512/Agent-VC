@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block title %}{{ h.name }}{% endblock %}{% block body %}
+<div class="head"><div><h1>{{ h.name }}</h1><p>{{ h.sector|words }}. Rating: {{ m.tag(h.rating) }}. Last update {{ h.last_update or 'never' }}{% if h.days_since is not none %}, {{ h.days_since }} days ago{% endif %}.</p></div><a class="btn" href="/portfolio">All companies</a></div>
+{% for level, t in h.alerts %}<p class="note {{ level }}">{{ t }}</p>{% endfor %}
+<div class="two"><div><h2 style="margin-top:0">Latest figures</h2><table><thead><tr><th>Figure</th><th class="n">Value</th><th>As of</th></tr></thead>{% for k, r in h.metrics.items() %}<tr><td>{{ LABELS.get(k, k|replace('plan_', 'planned ')|replace('_', ' ')|capitalize) }}</td><td class="n">{{ fmt(r.value, r.unit) }}</td><td>{{ r.as_of }}{% if r.is_stale %} <span class="tag AMBER">Stale</span>{% endif %}</td></tr>{% endfor %}</table>
+{% if chart %}<h2>Monthly revenue, INR crore</h2><div class="chart" style="max-width:560px">{{ chart|safe }}</div>{% endif %}</div>
+<div><div class="panel"><h2>Follow-on view</h2><p>{{ h.advice }}</p><h3>Our position</h3><p>${{ h.row.cost_usd_m }}M invested on {{ h.row.invested_on }} for {{ h.row.ownership_pct }}%. Fair value ${{ h.row.fair_value_usd_m }}M, {{ '%.1f'|format(h.moic) }}x. Reserves ${{ h.row.reserves_usd_m }}M.</p><p><small>Basis: {{ h.row.fair_value_basis }}. A change needs your approval.</small></p></div>
+<h2>Ask at the board meeting</h2><ol>{% for q in h.board_questions %}<li>{{ q }}</li>{% endfor %}</ol></div></div>{% endblock %}

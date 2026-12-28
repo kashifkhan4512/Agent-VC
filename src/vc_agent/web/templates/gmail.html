@@ -1,0 +1,38 @@
+{% extends "base.html" %}{% block title %}Get emails from Gmail{% endblock %}
+{% macro step(id, title) %}<li><input type="checkbox" id="{{ id }}" data-tick aria-label="Done: {{ title }}"><div><label for="{{ id }}"><b>{{ title }}</b></label>{{ caller() }}</div></li>{% endmacro %}
+{% block body %}
+<h1>Get your emails from Gmail</h1><p style="margin-top:6px">Use a computer, not a phone. How many emails do you want to add?</p>
+<div class="ways" role="tablist" aria-label="How many emails">{% for id, n, t in [('few', 'One to five', 'About a minute'), ('some', 'Up to about 30', 'About five minutes'), ('many', 'Lots of emails', 'Ten minutes, then a wait')] %}<button type="button" role="tab" data-way="{{ id }}" aria-controls="{{ id }}" aria-selected="{{ 'true' if loop.first else 'false' }}"><b>{{ n }}</b><small>{{ t }}</small></button>{% endfor %}</div>
+
+<section class="way" id="few"><h2>Save them one by one</h2><ol class="ticks">
+{% call step('f1', 'Open Gmail') %}<p><a class="btn" href="https://mail.google.com/" target="_blank" rel="noopener noreferrer">Open Gmail in a new tab</a></p>{% endcall %}
+{% call step('f2', 'Open the pitch email') %}<p>Click it once so you can read it.</p>{% endcall %}
+{% call step('f3', 'Click the three dots, then Download message') %}<p>The dots are at the top right of the email, next to the reply arrow.</p><div class="mock" aria-hidden="true"><div class="mockbar"><span>Founder name</span><i>&#8617;</i><i class="hit">&#8942;</i></div><div class="mockmenu"><span>Reply</span><span>Forward</span><span>Print</span><span class="hit">Download message</span></div></div>{% endcall %}
+{% call step('f4', 'Do the same for each email') %}<p>Each one is saved in your Downloads folder. The file name ends in .eml.</p>{% endcall %}
+{% call step('f5', 'Drop the files into this app') %}<p>You can select several files together. <a class="btn go" href="/add">Add my files</a></p>{% endcall %}</ol></section>
+
+<section class="way" id="some"><h2>Bundle them into one email to yourself</h2><ol class="ticks">
+{% call step('s1', 'Tick the pitch emails in Gmail') %}<p><a class="btn" href="{{ search_url }}" target="_blank" rel="noopener noreferrer">Open Gmail and find likely pitches</a></p><p>Tick the small box to the left of each email you want.</p>{% endcall %}
+{% call step('s2', 'Click the three dots at the top, then Forward as attachment') %}<div class="mock" aria-hidden="true"><div class="mockbar"><i>&#9745;</i><span>3 selected</span><i class="hit">&#8942;</i></div><div class="mockmenu"><span>Mark as unread</span><span>Add star</span><span class="hit">Forward as attachment</span></div></div>{% endcall %}
+{% call step('s3', 'Send it to your own address') %}<p>Check the address before you press Send. These emails are confidential. If they add up to more than 25 MB, use "Lots of emails" instead.</p>{% endcall %}
+{% call step('s4', 'Open the email you just received') %}<p>Click its three dots, then <span class="ui">Download message</span>. You get one file with all of them inside.</p>{% endcall %}
+{% call step('s5', 'Drop that file into this app') %}<p><a class="btn go" href="/add">Add my file</a></p>{% endcall %}</ol></section>
+
+<section class="way" id="many"><h2>Export them with Google Takeout</h2><p>Takeout is Google's own free download tool. First you put the pitch emails under one label, so you download only those and not your whole mailbox.</p>
+<h3>Part 1: put your pitch emails under one label</h3><ol class="ticks">
+{% call step('m1', 'Find the pitch emails') %}<p><a class="btn" href="{{ search_url }}" target="_blank" rel="noopener noreferrer">Open Gmail with this search</a></p><p>Or paste this into Gmail's search box: <code>{{ search }}</code></p>{% endcall %}
+{% call step('m2', 'Tick the box above the list to select them all') %}<p>If Gmail then offers <span class="ui">Select all conversations that match this search</span>, click that too.</p>{% endcall %}
+{% call step('m3', 'Click the label icon, then Create new') %}<p>The icon looks like a small tag, above the list. Name the label <b>Deals</b> and save it.</p>{% endcall %}</ol>
+<h3>Part 2: download that label</h3><ol class="ticks">
+{% call step('m4', 'Open Google Takeout') %}<p><a class="btn" href="https://takeout.google.com/" target="_blank" rel="noopener noreferrer">Open Google Takeout</a></p><p>Check the picture at the top right shows the same Google account.</p>{% endcall %}
+{% call step('m5', 'Click Deselect all, then tick only Mail') %}<p>Mail is a long way down the list.</p>{% endcall %}
+{% call step('m6', 'Click All Mail data included') %}<p>Untick <span class="ui">Include all messages in Mail</span>, tick <b>Deals</b>, and click OK.</p><div class="mock" aria-hidden="true"><div class="mockbar"><i>&#9993;</i><span>Mail</span><i class="hit">&#9745;</i></div><div class="mockmenu"><span class="hit">All Mail data included</span></div></div>{% endcall %}
+{% call step('m7', 'Click Next step, then Create export') %}<p>Leave the file type as <b>.zip</b>. Choose the largest file size, so you get fewer files.</p>{% endcall %}
+{% call step('m8', "Wait for Google's email, then download the file") %}<p>A small label is often ready in minutes. A large mailbox can take hours or days.</p>{% endcall %}
+{% call step('m9', 'Drop the .zip file into this app') %}<p>You don't need to unzip it. <a class="btn go" href="/add">Add my file</a></p>{% endcall %}</ol></section>
+
+<h2>If something does not work</h2>
+<details><summary>Takeout says it is turned off, or Mail is missing</summary><p>This can happen with a work account, where your company decides. Ask your IT team, or use one of the other two ways.</p></details>
+<details><summary>My screen looks different</summary><p>Google changes its buttons from time to time. Look for the words in the step rather than the position.</p></details>
+<details><summary>The file will not open when I double-click it</summary><p>That is normal. Don't open it. Drop it into this app.</p></details>
+<details><summary>I can't find the downloaded file</summary><p>Open your Downloads folder. Look for a name ending in .eml, or starting with "takeout" and ending in .zip.</p></details>{% endblock %}

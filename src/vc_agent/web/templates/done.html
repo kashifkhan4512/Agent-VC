@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% import "macros.html" as m %}{% block title %}Emails read{% endblock %}{% block body %}
+{% set good = r.outcomes|selectattr('name')|list %}{% set care = r.outcomes|rejectattr('name')|list %}
+<div class="head"><div><h1>{% if good|length == 1 %}1 company added{% else %}{{ good|length }} companies added{% endif %}</h1><p>{{ r.outcomes|length }} emails read. The other {{ r.left }} were deleted from this app.</p></div><div class="acts"><a class="btn go" href="/">See all deals</a><a class="btn" href="/add">Add more</a></div></div>
+{% if good %}<div class="scroll"><table><thead><tr><th>Company</th><th>Our view</th><th>Main reason</th></tr></thead>{% for x in good %}{% set c = found.get(x.company_id) %}<tr><td><a href="/company/{{ x.company_id }}/overview"><b>{{ c.brand_name if c else x.name }}</b></a><br><small>{{ x.subject }}</small></td><td>{% if c %}{{ m.tag(c.recommendation) }}{% endif %}</td><td>{{ c.reasons[0] if c }}</td></tr>{% endfor %}</table></div>
+<p class="dim" style="margin-top:12px">Is a company name wrong? Open it, then press More.</p>{% endif %}
+{% if care %}<h2>These need you</h2><table>{% for x in care %}<tr><td><b>{{ x.subject }}</b><br><small>{{ x.sender }}</small></td><td>{{ x.text }}</td></tr>{% endfor %}</table>{% endif %}{% endblock %}

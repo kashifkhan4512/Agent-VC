@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Choose emails{% endblock %}
+{% macro rows(list, ticked) %}<div class="mails">{% for i, x in list[:shown] %}<label class="mail" data-find="{{ (x.subject ~ ' ' ~ x.sender)|lower }}"><input type="checkbox" name="pick" value="{{ i }}"{{ ' checked' if ticked }}><span><b>{{ x.subject }}</b><small>{{ x.sender }}, {{ x.received }}</small></span><small>{{ x.why }}{% if x.decks %}: {{ x.decks|join(', ') }}{% endif %}</small></label>{% endfor %}</div>
+{% if list|length > shown %}<p class="dim">Showing the newest {{ shown }} of {{ list|length }}.</p>{% endif %}{% endmacro %}
+{% block body %}{% set deal, maybe, other, done = s.group('deal'), s.group('maybe'), s.group('other'), s.group('done') %}
+<h1>{% if deal|length == 1 %}1 email looks like a deal{% elif deal %}{{ deal|length }} emails look like deals{% else %}No email clearly looks like a deal{% endif %}</h1>
+<p style="margin-top:6px">We looked through {{ '{:,}'.format(s['items']|length) }} emails. {% if deal %}The likely ones are ticked. Untick any you don't want read.{% else %}Look through the lists below and tick any you want read.{% endif %}</p>
+<form method="post" action="/add/{{ s.token }}" id="choose" data-busy="Reading the emails...">
+{% if deal %}{{ rows(deal, true) }}{% endif %}
+{% if maybe %}<h2>Not sure about these</h2><p>They have a document attached. Tick any that are really pitches.</p>{{ rows(maybe, false) }}{% endif %}
+{% if other %}<details{{ ' open' if not deal and not maybe }}><summary>Everything else ({{ '{:,}'.format(other|length) }})</summary><label style="max-width:420px;margin:8px 0">Find an email <input type="search" id="find" placeholder="Name or subject"></label>{{ rows(other, false) }}</details>{% endif %}
+{% if done %}<p class="dim" style="margin-top:16px">{{ done|length }} {{ 'email was' if done|length == 1 else 'emails were' }} read before and left out.</p>{% endif %}
+<div class="stick"><button class="go big" id="readbtn">Read the ticked emails</button><button class="big" formaction="/add/{{ s.token }}/cancel">Cancel and delete the file</button><small>Emails you don't tick are deleted from this app. Gmail is not changed.</small></div></form>{% endblock %}

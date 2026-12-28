@@ -1,0 +1,16 @@
+{% extends "company.html" %}{% block tab %}
+{% for w in s.warnings %}<p class="note {{ 'bad' if w.startswith('INJECTION') else 'AMBER' }}">{{ w|replace('INJECTION: ', 'Trick text found: ')|replace('READER: ', '') }}</p>{% endfor %}
+{% for w in s.banners + s.gates %}<p class="note AMBER">{{ w }}</p>{% endfor %}
+<div class="two"><div>
+<h2 style="margin-top:0">Score {{ '%.2f'|format(s.low) }}{% if s.low != s.high %} to {{ '%.2f'|format(s.high) }}{% endif %} out of 5</h2>
+{% for x in s.scores %}<div class="score"><div><b>{{ NAMES[x.dimension] }}</b><br><small>{{ (weights[x.dimension] * 100)|round|int }}% weight, {{ x.confidence|lower }} confidence</small></div>
+{% if x.value %}<div class="pips" role="img" aria-label="{{ x.value }} of 5">{% for i in range(1, 6) %}<i class="{{ 'on' if i <= x.value }}"></i>{% endfor %}</div>{% else %}<span class="tag UNKNOWN">Unknown</span>{% endif %}
+<p style="margin:0">{{ x.reason }}{% if x.claim_ids %} <small>Claims {{ x.claim_ids|join(', ') }}</small>{% endif %}</p></div>{% endfor %}
+<h2>The deck's own arithmetic</h2>{% if s.checks %}<table>{% for k in s.checks %}<tr><td><b>{{ k.name }}</b><br>{{ k.detail }}</td><td class="tag {{ 'ok' if k.ok else 'bad' }}">{{ 'Adds up' if k.ok else 'Does not add up' }}</td></tr>{% endfor %}</table>{% else %}<p>The deck does not give enough figures to test.</p>{% endif %}
+{% if reply %}<h2>Reply to the founder</h2><form method="post" action="/company/{{ c.id }}/draft" class="form"><label>To <input name="recipient" type="email" required placeholder="founder@company.com"></label><label>Subject <input name="subject" value="{{ c.brand_name }}: our decision" required></label>
+<label class="wide">Message <textarea name="body" rows="11" required>{{ reply }}</textarea></label><button class="go">Save draft for approval</button></form>
+{% else %}<h2>Ask these first</h2><ol>{% for q in s.questions %}<li>{{ q }}</li>{% endfor %}</ol>{% endif %}
+</div><div><div class="panel"><small>Recommendation</small><p class="{{ s.recommendation }}" style="font-size:26px;font-weight:650">{{ s.recommendation|words }}</p>
+<h3>Top reasons</h3><ul>{% for r in s.reasons %}<li>{{ r }}</li>{% endfor %}</ul><h3 style="margin-top:16px">What would change this</h3><p>{{ s.change_my_mind }}</p></div>
+<h2>Your decision</h2><form method="post" action="/company/{{ c.id }}/stage" class="form"><label>Move to <select name="stage">{% for v in ['MEETING', 'TRACKING', 'DILIGENCE', 'IC', 'PASSED'] %}<option value="{{ v }}">{{ v|words if v != 'IC' else 'IC' }}</option>{% endfor %}</select></label>{{ m.person() }}<button class="go">Decide</button></form>
+<p class="dim" style="margin-top:10px">Only you can move a deal. The database refuses any change without a named decision.</p></div></div>{% endblock %}
