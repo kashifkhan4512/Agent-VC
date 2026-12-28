@@ -1,0 +1,253 @@
+{
+ "note": "Illustrative, USD millions. 1x non-participating preferred, no dividends, fees or debt. Ownership is fully diluted after Series C. Checked two ways: conversion-order algorithm and exhaustive equilibrium search.",
+ "preferred": [
+  {
+   "name": "Seed",
+   "invested": 3,
+   "ownership": 0.1224,
+   "order": 1
+  },
+  {
+   "name": "A",
+   "invested": 10,
+   "ownership": 0.153,
+   "order": 2
+  },
+  {
+   "name": "B",
+   "invested": 25,
+   "ownership": 0.135,
+   "order": 3
+  },
+  {
+   "name": "C",
+   "invested": 40,
+   "ownership": 0.1,
+   "order": 4
+  }
+ ],
+ "common_ownership": 0.4896,
+ "cases": [
+  {
+   "seniority": "pari_passu",
+   "exit_value": 30,
+   "converts": [],
+   "payouts": {
+    "Seed": 1.153846,
+    "A": 3.846154,
+    "B": 9.615385,
+    "C": 15.384615,
+    "Common": 0.0
+   },
+   "seed_moic": 0.384615
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 60,
+   "converts": [],
+   "payouts": {
+    "Seed": 2.307692,
+    "A": 7.692308,
+    "B": 19.230769,
+    "C": 30.769231,
+    "Common": 0.0
+   },
+   "seed_moic": 0.769231
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 100,
+   "converts": [
+    "Seed"
+   ],
+   "payouts": {
+    "A": 10,
+    "B": 25,
+    "C": 40,
+    "Seed": 5.0,
+    "Common": 20.0
+   },
+   "seed_moic": 1.666667
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 200,
+   "converts": [
+    "A",
+    "Seed"
+   ],
+   "payouts": {
+    "B": 25,
+    "C": 40,
+    "Seed": 21.6,
+    "A": 27.0,
+    "Common": 86.4
+   },
+   "seed_moic": 7.2
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 400,
+   "converts": [
+    "A",
+    "B",
+    "Seed"
+   ],
+   "payouts": {
+    "C": 40,
+    "Seed": 48.96,
+    "A": 61.2,
+    "B": 54.0,
+    "Common": 195.84
+   },
+   "seed_moic": 16.32
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 1000,
+   "converts": [
+    "A",
+    "B",
+    "C",
+    "Seed"
+   ],
+   "payouts": {
+    "Seed": 122.4,
+    "A": 153.0,
+    "B": 135.0,
+    "C": 100.0,
+    "Common": 489.6
+   },
+   "seed_moic": 40.8
+  },
+  {
+   "seniority": "pari_passu",
+   "exit_value": 2124.183007,
+   "converts": [
+    "A",
+    "B",
+    "C",
+    "Seed"
+   ],
+   "payouts": {
+    "Seed": 260.0,
+    "A": 325.0,
+    "B": 286.764706,
+    "C": 212.418301,
+    "Common": 1040.0
+   },
+   "seed_moic": 86.666667
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 30,
+   "converts": [],
+   "payouts": {
+    "C": 30,
+    "B": 0,
+    "A": 0,
+    "Seed": 0,
+    "Common": 0.0
+   },
+   "seed_moic": 0.0
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 60,
+   "converts": [],
+   "payouts": {
+    "C": 40,
+    "B": 20,
+    "A": 0,
+    "Seed": 0,
+    "Common": 0.0
+   },
+   "seed_moic": 0.0
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 100,
+   "converts": [
+    "Seed"
+   ],
+   "payouts": {
+    "C": 40,
+    "B": 25,
+    "A": 10,
+    "Seed": 5.0,
+    "Common": 20.0
+   },
+   "seed_moic": 1.666667
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 200,
+   "converts": [
+    "A",
+    "Seed"
+   ],
+   "payouts": {
+    "C": 40,
+    "B": 25,
+    "Seed": 21.6,
+    "A": 27.0,
+    "Common": 86.4
+   },
+   "seed_moic": 7.2
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 400,
+   "converts": [
+    "A",
+    "B",
+    "Seed"
+   ],
+   "payouts": {
+    "C": 40,
+    "Seed": 48.96,
+    "A": 61.2,
+    "B": 54.0,
+    "Common": 195.84
+   },
+   "seed_moic": 16.32
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 1000,
+   "converts": [
+    "A",
+    "B",
+    "C",
+    "Seed"
+   ],
+   "payouts": {
+    "Seed": 122.4,
+    "A": 153.0,
+    "B": 135.0,
+    "C": 100.0,
+    "Common": 489.6
+   },
+   "seed_moic": 40.8
+  },
+  {
+   "seniority": "stacked",
+   "exit_value": 2124.183007,
+   "converts": [
+    "A",
+    "B",
+    "C",
+    "Seed"
+   ],
+   "payouts": {
+    "Seed": 260.0,
+    "A": 325.0,
+    "B": 286.764706,
+    "C": 212.418301,
+    "Common": 1040.0
+   },
+   "seed_moic": 86.666667
+  }
+ ],
+ "exit_value_to_return_260m": 2124.183
+}
