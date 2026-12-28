@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vc-agent"
+version = "0.5.0"
+description = "Local-first venture investment agent: sourcing, diligence, memos and portfolio tracking."
+readme = "README.md"
+requires-python = ">=3.12,<3.15"
+dependencies = [
+  "fastapi>=0.128,<1",
+  "uvicorn>=0.40,<1",
+  "python-multipart>=0.0.22",
+  "jinja2>=3.1.6",
+  "typer>=0.19,<1",
+  "pyyaml>=6.0.2",
+  "pypdf>=6.0",
+  "pypdfium2>=5.0",
+  "rapidocr>=3.4",
+  "onnxruntime>=1.23",
+  "pillow>=11",
+  "python-docx>=1.2",
+  "python-pptx>=1.0.2",
+  "openpyxl>=3.1.5",
+  "xlsxwriter>=3.2.5",
+  "rapidfuzz>=3.13",
+  "httpx>=0.28",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.4", "ruff>=0.14"]
+
+[project.scripts]
+vc = "vc_agent.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vc_agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "PTH"]
+ignore = ["E501"]  # long strings are left whole; the formatter wraps code
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S603", "S607"]
+"scripts/*" = ["S603"]
