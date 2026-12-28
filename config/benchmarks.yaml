@@ -1,0 +1,172 @@
+# Public figures used by the Fact check page. Each has a link so it can be opened and read.
+# Read from search results on 2026-12-22, not from the paid reports themselves. Market-research firms often
+# disagree, and define markets differently. Open the link before relying on a figure.
+# must: every word group has to appear in the deck's text ("a|b" means either). must_not: none may appear.
+checked_on: "2026-12-22"
+sets:
+  - subject: India drone market
+    place: India
+    must: ["drone|uav"]
+    must_not: ["service", "survey", "component", "electronics", "gis", "all three"]
+    figures:
+      - {publisher: MarketsandMarkets, year: 2025, usd_m: 470, url: "https://www.marketsandmarkets.com/Market-Reports/india-drone-market-136782206.html"}
+      - {publisher: MarketsandMarkets (UAV by country), year: 2025, usd_m: 652.5, url: "https://www.marketsandmarkets.com/Market-Reports/geography/unmanned-aerial-vehicles-uav-market/INDIA"}
+      - {publisher: Mordor Intelligence, year: 2025, usd_m: 706.32, url: "https://www.mordorintelligence.com/industry-reports/india-unmanned-aerial-systems-market"}
+      - {publisher: MarketsandMarkets, year: 2030, usd_m: 1390, url: "https://www.marketsandmarkets.com/Market-Reports/india-drone-market-136782206.html"}
+      - {publisher: MarketsandMarkets (UAV by country), year: 2030, usd_m: 1027, url: "https://www.marketsandmarkets.com/Market-Reports/geography/unmanned-aerial-vehicles-uav-market/INDIA"}
+      - {publisher: Mordor Intelligence, year: 2030, usd_m: 1811.83, url: "https://www.mordorintelligence.com/industry-reports/india-unmanned-aerial-systems-market"}
+      - {publisher: MarketsandMarkets, cagr: 24.4, url: "https://www.marketsandmarkets.com/Market-Reports/india-drone-market-136782206.html"}
+      - {publisher: MarketsandMarkets (UAV by country), cagr: 9.5, url: "https://www.marketsandmarkets.com/Market-Reports/geography/unmanned-aerial-vehicles-uav-market/INDIA"}
+      - {publisher: Mordor Intelligence, cagr: 20.73, url: "https://www.mordorintelligence.com/industry-reports/india-unmanned-aerial-systems-market"}
+  - subject: Global drone market
+    place: Global
+    must: ["drone|uav"]
+    must_not: ["service", "survey", "component", "gis", "tam"]
+    figures:
+      - {publisher: MarketsandMarkets (2025 edition), year: 2025, usd_m: 26120, url: "https://www.marketsandmarkets.com/Market-Reports/unmanned-aerial-vehicle-uav-market-662.html"}
+      - {publisher: Mordor Intelligence, year: 2025, usd_m: 17230, url: "https://www.mordorintelligence.com/market-analysis/uav"}
+      - {publisher: MarketsandMarkets (2025 edition), cagr: 9.2, url: "https://www.marketsandmarkets.com/Market-Reports/unmanned-aerial-vehicle-uav-market-662.html"}
+      - {publisher: Mordor Intelligence, cagr: 7.03, url: "https://www.mordorintelligence.com/market-analysis/uav"}
+  - subject: Global drone services market
+    place: Global
+    must: ["drone-as-a-service|daas|survey|drone service"]
+    must_not: ["gis software"]
+    figures:
+      - {publisher: Mordor Intelligence, year: 2025, usd_m: 29900, url: "https://www.mordorintelligence.com/industry-reports/drone-services-market"}
+      - {publisher: Fortune Business Insights, year: 2025, usd_m: 32080, url: "https://www.fortunebusinessinsights.com/industry-reports/drone-services-market-102682"}
+      - {publisher: Research and Markets, year: 2025, usd_m: 26900, url: "https://www.researchandmarkets.com/reports/5953414/drone-services-global-strategic-business-report"}
+      - {publisher: Mordor Intelligence, cagr: 29.58, url: "https://www.mordorintelligence.com/industry-reports/drone-services-market"}
+      - {publisher: Fortune Business Insights, cagr: 25.52, url: "https://www.fortunebusinessinsights.com/industry-reports/drone-services-market-102682"}
+      - {publisher: Research and Markets, cagr: 27.3, url: "https://www.researchandmarkets.com/reports/5953414/drone-services-global-strategic-business-report"}
+  - subject: India geospatial and GIS market
+    place: India
+    must: ["gis|geospatial"]
+    must_not: ["all three", "survey/inspection"]
+    figures:
+      - {publisher: Mordor Intelligence, year: 2025, usd_m: 1580, url: "https://www.mordorintelligence.com/industry-reports/india-geospatial-analytics-market"}
+      - {publisher: MarketsandMarkets, year: 2025, usd_m: 1542.8, url: "https://www.marketsandmarkets.com/Market-Reports/geography/geospatial-intelligence-market/india"}
+      - {publisher: Grand View Research, year: 2025, usd_m: 4629.5, url: "https://www.grandviewresearch.com/horizon/outlook/geospatial-analytics-market/india"}
+      - {publisher: Mordor Intelligence, cagr: 14.43, url: "https://www.mordorintelligence.com/industry-reports/india-geospatial-analytics-market"}
+      - {publisher: MarketsandMarkets, cagr: 15.8, url: "https://www.marketsandmarkets.com/Market-Reports/geography/geospatial-intelligence-market/india"}
+  - subject: Global GIS market
+    place: Global
+    must: ["gis|geospatial"]
+    must_not: ["survey/inspection", "tam"]
+    figures:
+      - {publisher: Global Market Insights, year: 2025, usd_m: 11600, url: "https://www.gminsights.com/industry-analysis/geographic-information-system-gis-market"}
+      - {publisher: TechSci Research, year: 2025, usd_m: 15980, url: "https://www.giiresearch.com/report/tsci1938501-geographic-information-system-market-global.html"}
+      - {publisher: Global Market Insights, cagr: 14.6, url: "https://www.gminsights.com/industry-analysis/geographic-information-system-gis-market"}
+      - {publisher: TechSci Research, cagr: 11.57, url: "https://www.giiresearch.com/report/tsci1938501-geographic-information-system-market-global.html"}
+  - subject: India defence electronics market
+    place: India
+    must: ["defen[cs]e electronics"]
+    must_not: ["sub-system layer", "exports"]
+    figures:
+      - {publisher: Fortune Business Insights, year: 2025, usd_m: 7460, url: "https://www.fortunebusinessinsights.com/india-defense-electronics-market-114279", note: "Figure seen in a summary of the report, not on the report page"}
+      - {publisher: Credence Research, year: 2025, usd_m: 7450, url: "https://www.credenceresearch.com/report/india-defence-electronics-market"}
+      - {publisher: Bain and ELCINA, year: 2025, usd_m: 5500, url: "https://www.bain.com/insights/indias-defense-sensor-ecosystem/", note: "Given as $5 to 6 billion of spend, middle used"}
+      - {publisher: Fortune Business Insights, year: 2032, usd_m: 11350, url: "https://www.fortunebusinessinsights.com/india-defense-electronics-market-114279", note: "Figure seen in a summary of the report, not on the report page"}
+      - {publisher: Fortune Business Insights, cagr: 6.18, url: "https://www.fortunebusinessinsights.com/india-defense-electronics-market-114279"}
+      - {publisher: Credence Research, cagr: 5.93, url: "https://www.credenceresearch.com/report/india-defence-electronics-market"}
+      - {publisher: Bain and ELCINA, cagr: 14, url: "https://www.bain.com/insights/indias-defense-sensor-ecosystem/", note: "Given as 12% to 16%, middle used"}
+  - subject: India defence exports
+    place: India
+    must: ["exports"]
+    must_not: []
+    figures:
+      - {publisher: Ministry of Defence (PIB), year: 2025, inr_cr: 23622, url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2117348"}
+      - {publisher: DD News, year: 2014, inr_cr: 686, url: "https://ddnews.gov.in/en/indias-defence-exports-surge-34-fold-in-11-years-of-modi-government/"}
+  - subject: India defence budget
+    place: India
+    must: ["defen[cs]e budget"]
+    must_not: []
+    range: [600000, 1000000]
+    figures:
+      - {publisher: Government of India (PIB), year: 2027, inr_cr: 785000, url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202623778301.pdf"}
+  - subject: Defence buying reserved for Indian industry
+    place: India
+    must: ["capital acquisition"]
+    must_not: []
+    range: [50000, 300000]
+    figures:
+      - {publisher: Government of India (PIB), year: 2027, inr_cr: 139000, url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/feb/doc202623778301.pdf"}
+  - subject: India esports market
+    place: India
+    must: ["esports market|esports cagr"]
+    must_not: ["gaming market"]
+    figures:
+      - {publisher: Expert Market Research, year: 2025, usd_m: 247.97, url: "https://www.expertmarketresearch.com/reports/india-esports-market"}
+      - {publisher: IMARC Group, year: 2025, usd_m: 239.1, url: "https://www.imarcgroup.com/esports-market-india"}
+      - {publisher: Coherent Market Insights, year: 2025, usd_m: 203.6, url: "https://www.marketresearch.com/Coherent-Market-Insights-v4137/India-Esports-43178784"}
+      - {publisher: Ken Research, year: 2025, usd_m: 151, url: "https://www.kenresearch.com/industry-reports/india-esports-market-krod307"}
+      - {publisher: Deep Market Insights, year: 2025, usd_m: 83.15, url: "https://deepmarketinsights.com/vista/insights/esports-market/india"}
+      - {publisher: IMARC Group, year: 2034, usd_m: 1092.1, url: "https://www.imarcgroup.com/esports-market-india"}
+      - {publisher: Expert Market Research, year: 2034, usd_m: 1168.82, url: "https://www.marketresearch.com/Expert-Market-Research-v4220/India-Esports-Size-Share-Outlook-42517464"}
+      - {publisher: Deep Market Insights, year: 2034, usd_m: 330.75, url: "https://deepmarketinsights.com/vista/insights/esports-market/india"}
+      - {publisher: Expert Market Research, cagr: 18.8, url: "https://www.expertmarketresearch.com/reports/india-esports-market"}
+      - {publisher: IMARC Group, cagr: 18.38, url: "https://www.imarcgroup.com/esports-market-india"}
+      - {publisher: Coherent Market Insights, cagr: 17.8, url: "https://www.marketresearch.com/Coherent-Market-Insights-v4137/India-Esports-43178784"}
+  - subject: India gaming market
+    place: India
+    must: ["gaming market"]
+    must_not: []
+    figures:
+      - {publisher: Lumikai, year: 2024, usd_m: 3800, url: "https://ibef.org/news/india-s-online-gaming-market-grew-by-23-in-fy24-report", note: "Financial year to March 2024"}
+      - {publisher: IMARC Group, year: 2024, usd_m: 4300, url: "https://www.imarcgroup.com/india-gaming-market"}
+  - subject: Gamers in India
+    place: India
+    must: ["gamers"]
+    must_not: ["addressable talent"]
+    figures:
+      - {publisher: Lumikai, year: 2024, count: 591000000, url: "https://yourstory.com/2024/11/indian-female-gamers-countrys-gaming-population-lumikai"}
+  - subject: School students in India
+    place: India
+    must: ["students enrolled"]
+    must_not: []
+    figures:
+      - {publisher: Ministry of Education (UDISE+ 2024-25), year: 2025, count: 246932680, url: "https://educationforallinindia.com/status-of-school-education-in-india-an-analysis-based-on-udise-2021-22-to-2024-25/"}
+      - {publisher: Ministry of Education (UDISE+ 2025-26), year: 2026, count: 247200000, url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026817960201.pdf"}
+  - subject: Government schools in India
+    place: India
+    must: ["government schools"]
+    must_not: ["private schools"]
+    range: [500000, 1200000]
+    figures:
+      - {publisher: Ministry of Education (UDISE+ 2024-25), year: 2025, count: 1013322, url: "https://educationforallinindia.com/status-of-school-education-in-india-an-analysis-based-on-udise-2021-22-to-2024-25/"}
+  - subject: Schools in India
+    place: India
+    must: ["schools"]
+    must_not: ["private schools", "teachers", "students enrolled"]
+    range: [1200000, 2000000]
+    figures:
+      - {publisher: Ministry of Education (UDISE+ 2024-25), year: 2025, count: 1471473, url: "https://educationforallinindia.com/status-of-school-education-in-india-an-analysis-based-on-udise-2021-22-to-2024-25/"}
+      - {publisher: Ministry of Education (UDISE+ 2025-26), year: 2026, count: 1467000, url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026817960201.pdf"}
+  - subject: Private schools in India
+    place: India
+    must: ["private schools"]
+    must_not: []
+    figures:
+      - {publisher: Ministry of Education (UDISE+ 2024-25), year: 2025, count: 379000, url: "https://unacademy.com/content/upsc/daily-news-analysis-school-enrolment-trends-udise-ministry-of-education-29-august/", note: "Newer data may use a different definition"}
+  - subject: School teachers in India
+    place: India
+    must: ["teachers in india|registered teachers|crore\\+? teachers"]
+    must_not: ["are early adopters"]
+    figures:
+      - {publisher: Ministry of Education (UDISE+ 2024-25), year: 2025, count: 10122420, url: "https://pib.gov.in/PressReleasePage.aspx?PRID=2161543", note: "Schools only. College teachers are not included"}
+      - {publisher: Ministry of Education (UDISE+ 2025-26), year: 2026, count: 10300000, url: "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026817960201.pdf", note: "Schools only. College teachers are not included"}
+  - subject: Global AI in education market
+    place: Global
+    must: ["ai in education|artificial intelligence in education"]
+    must_not: []
+    figures:
+      - {publisher: Grand View Research, year: 2025, usd_m: 8300, url: "https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-education-market-report"}
+      - {publisher: Mordor Intelligence, year: 2025, usd_m: 6900, url: "https://www.mordorintelligence.com/industry-reports/ai-in-education-market"}
+      - {publisher: Grand View Research, cagr: 25.9, url: "https://www.grandviewresearch.com/industry-analysis/artificial-intelligence-ai-education-market-report", note: "2026 to 2033. An earlier edition said 31.2% for 2025 to 2030"}
+      - {publisher: MarketsandMarkets, cagr: 17.5, url: "https://www.marketsandmarkets.com/Market-Reports/ai-in-education-market-200371366.html"}
+      - {publisher: Mordor Intelligence, cagr: 42.83, url: "https://www.mordorintelligence.com/industry-reports/ai-in-education-market"}
+  - subject: UAE cakes, pastries and sweet pies market
+    place: UAE
+    must: ["cake|dessert"]
+    must_not: []
+    figures:
+      - {publisher: GlobalData, year: 2024, usd_m: 257.94, url: "https://www.marketresearch.com/GlobalData-v3648/United-Arab-Emirates-UAE-Cakes-42424126", note: "AED 947.27 million. Luxury gifting is not included"}

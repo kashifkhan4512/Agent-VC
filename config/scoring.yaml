@@ -1,0 +1,21 @@
+weights: {team: 0.25, market: 0.20, product: 0.15, traction: 0.20, economics: 0.10, fund_fit: 0.10}  # your brief
+# Unknown dimensions are not given a middle score. They widen the range: low assumes 1, high assumes 5.
+unknown_low: 1
+unknown_high: 5
+gates_before_score:            # any hit means PASS (or a question to you), whatever the score
+  - hard_exclusion
+  - portfolio_conflict         # goes to you as a question, never auto-PASS
+  - outside_mandate
+thresholds:                    # ASSUMPTION: tune on the backtest in M13
+  take_meeting_min_low: 3.2    # even the pessimistic score is good enough
+  pass_max_high: 2.8           # even the optimistic score is not
+  # everything between is TRACK, or TAKE_MEETING if one named question would settle it
+anchors:                       # what a score means, so 4 is a 4 every week
+  team:      {1: "No relevant experience, key role missing", 3: "Relevant background, one clear gap", 5: "Has built and sold this before, complete team"}
+  market:    {1: "Small or shrinking profit pool", 3: "Large market, unclear why now", 5: "Large profit pool with a dated trigger for change"}
+  product:   {1: "Easily copied, no usage", 3: "Works, partial advantage", 5: "Hard to copy, shown by independent evidence"}
+  traction:  {1: "None or declining", 3: "Growing, retention unproven", 5: "Strong growth with cohort retention shown"}
+  economics: {1: "Loses money per unit with no path", 3: "Path visible, unproven", 5: "Positive contribution, payback under 12 months"}
+  fund_fit:  {1: "Cheque or ownership does not work", 3: "Works with a stretch", 5: "Stage, cheque and ownership all fit"}
+alerts: {runway_months_min: 9, plan_miss_pct: 20, update_late_days: 30}   # your brief
+staleness_days: 45                                                        # ASSUMPTION

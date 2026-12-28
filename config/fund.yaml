@@ -1,0 +1,19 @@
+# status: CONFIRMED (you said so) | PUBLIC (press report, not confirmed by you) | ASSUMPTION | BLANK
+# Anything other than CONFIRMED is labelled in every output. Code refuses to run a memo on a BLANK required field.
+fund:
+  name: {value: "Blume Ventures Fund V", status: PUBLIC, source: "Business Standard, 2026-12-17"}
+  size_usd_m: {value: 260, status: PUBLIC, source: "Business Standard, 2026-12-17: Rs 2,400 crore ($260M) final close"}
+  investable_usd_m: {value: null, status: BLANK, ask: "Fund size after fees and expenses"}
+  return_hurdle_net_irr: {value: null, status: BLANK, ask: "Net IRR or MOIC hurdle"}
+  fund_return_multiple_test: {value: 1.0, status: ASSUMPTION, source: "Default in your brief: exit needed to return 1x the fund"}
+mandate:
+  stages: {value: [pre_seed, seed, series_a], status: ASSUMPTION, source: "Example in your brief"}
+  sectors: {value: [deeptech, ai, consumer, fintech], status: PUBLIC, source: "Business Standard, 2026-12-17"}
+  geography: {value: [india], status: ASSUMPTION}
+  initial_cheque_usd_m: {value: [2, 6], status: PUBLIC, source: "Business Standard, 2026-12-17. Older directories show smaller ranges"}
+  target_ownership_pct: {value: null, status: BLANK, ask: "Entry ownership target and floor"}
+  reserve_share: {value: 0.50, status: PUBLIC, source: "Business Standard, 2026-12-17: about 50% for follow-ons"}
+  hard_exclusions: {value: null, status: BLANK, ask: "Sectors, structures or situations you never invest in"}
+files:
+  portfolio_list: {value: null, status: BLANK, ask: "CSV: brand_name, legal_name, website, sector, one_line"}
+  style_references: {value: null, status: BLANK, ask: "2-3 past memos, the IC template and scorecard"}

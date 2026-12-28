@@ -1,0 +1,6 @@
+# Applied ONLY in demo mode, on top of fund.yaml, so the demo can show gates and a return hurdle.
+# These are sample values. They are not Blume's policy.
+overrides:
+  mandate.hard_exclusions: {value: ["real-money gaming", "tobacco", "weapons"], status: ASSUMPTION, source: "Demo sample, not a fund policy"}
+  mandate.target_ownership_pct: {value: 15, status: ASSUMPTION, source: "Demo sample, not a fund policy"}
+  fund.return_hurdle_moic: {value: 3.0, status: ASSUMPTION, source: "Demo sample, gross probability-weighted MOIC"}

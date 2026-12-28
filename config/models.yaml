@@ -1,0 +1,10 @@
+# Sizes and tags change often. Check https://ollama.com/library before pulling. Checked 2026-12-22 from web sources.
+endpoint: "http://127.0.0.1:11434"      # or your own server: see docs/HOSTING.md. Set it in Settings, not here
+active_profile: null                    # set in M0 from your hardware
+profiles:
+  ram_8gb:   {model: "qwen3.5:4b",  note: "Extraction and first screens only. Expect more misses"}
+  ram_16gb:  {model: "qwen3.5:9b",  note: "About 7.6 GB download. Practical minimum for screening"}
+  gpu_24gb:  {model: "qwen3.8:27b", note: "About 18 GB download. Recommended for diligence and memos"}
+  mem_64gb:  {model: "qwen4",       note: "35B mixture of experts, about 37 GB. Released December 2026, so evaluate before relying on it"}
+embedding: {library: fastembed, model: "BAAI/bge-small-en-v1.5"}
+params: {temperature: 0, retries: 2, timeout_s: 900}
