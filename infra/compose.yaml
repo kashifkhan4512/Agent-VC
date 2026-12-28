@@ -1,0 +1,9 @@
+# podman compose -f infra/compose.yaml up -d
+services:
+  searxng:
+    image: docker.io/searxng/searxng:latest   # pin to a digest in M6
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["./searxng/settings.yml:/etc/searxng/settings.yml:ro"]
+    environment:
+      SEARXNG_SECRET: ${SEARXNG_SECRET:?set SEARXNG_SECRET}
+    restart: unless-stopped
